@@ -146,20 +146,6 @@ class MessageSettingsViewModel: ViewModel, ViewModelType {
                 )
             )
             
-            // 捐赠
-            var donateSettings = [MessageSettingItem]()
-            donateSettings.append(.donate(title: "oneTimeDonation".localized, productId: "bark.oneTimeDonation.18"))
-            donateSettings.append(.donate(title: "continuousSupport".localized, productId: "bark.continuousSupport.18"))
-            settings.append(
-                SectionModel(
-                    model: MessageSettingSection(
-                        header: "donate".localized,
-                        footer: nil
-                    ),
-                    items: donateSettings
-                )
-            )
-            
             return settings
         }()
 
@@ -221,8 +207,6 @@ enum MessageSettingItem {
     case deviceToken(viewModel: MutableTextCellViewModel)
     // 分隔线
     case spacer(height: CGFloat, color: UIColor?)
-    // 捐赠
-    case donate(title: String, productId: String)
 }
 
 struct MessageSettingSection {

@@ -24,8 +24,6 @@ class MessageSettingFooter: UITextView, UITextViewDelegate {
         attr.append(NSAttributedString(string: "privacyPolicy".localized, attributes: [.link: "privacyPolicy"]))
         attr.append(NSAttributedString(string: "  ·  "))
         attr.append(NSAttributedString(string: "userAgreement".localized, attributes: [.link: "userAgreement"]))
-        attr.append(NSAttributedString(string: "  ·  "))
-        attr.append(NSAttributedString(string: "restoreSubscription".localized, attributes: [.link: "restoreSubscription"]))
         
         let style = NSMutableParagraphStyle()
         style.lineSpacing = 6
