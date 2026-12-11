@@ -2125,7 +2125,7 @@
 				ENABLE_TESTABILITY = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = BarkWatch/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Bark;
+				INFOPLIST_KEY_CFBundleDisplayName = opfbark;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKApplication = YES;
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = me.fin.bark;
@@ -2171,7 +2171,7 @@
 				"DEVELOPMENT_TEAM[sdk=watchos*]" = 5U8LBRXG3A;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = BarkWatch/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Bark;
+				INFOPLIST_KEY_CFBundleDisplayName = opfbark;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKApplication = YES;
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = me.fin.bark;
