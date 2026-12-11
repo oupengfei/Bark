@@ -79,6 +79,8 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             CODE_SIGN_ENTITLEMENTS="" \
             DEVELOPMENT_TEAM="" \
+            ENABLE_MODULE_VERIFIER=NO \
+            BUILD_LIBRARY_FOR_DISTRIBUTION=NO \
             | tee "$RUNNER_TEMP/build.log"
 
       - name: Package IPA
