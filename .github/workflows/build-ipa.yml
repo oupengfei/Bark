@@ -24,10 +24,6 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: build-ipa-${{ github.ref }}
-  cancel-in-progress: false
-
 jobs:
   build:
     name: Build unsigned IPA
