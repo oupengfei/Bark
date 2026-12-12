@@ -129,6 +129,26 @@ Order matters - processors run sequentially in `NotificationService.swift`:
 5. Sound effects (call mode)
 6. Media attachments (image, icon - icon last as it may timeout)
 
+## 变更与故障记录（强制）
+
+每一次代码/配置/工作流改动、每一次故障（构建失败、发布失败、线上异常），都必须**在同一个提交里**留下两条记录，不允许事后补，也不允许只写在 PR 描述里：
+
+1. `ops/records/<YYYY-MM-DD>-<kebab-slug>/change.md` —— 变更/故障文档
+   必含小节：`背景与目标` / `改动内容` / `影响范围` / `验证方式` / `风险与回滚` / `关联`
+2. 同目录 `handover.md` —— 交接文档
+   必含小节：`当前状态` / `关键入口` / `决策与坑` / `待办与遗留` / `接手先看什么`
+3. 在 `ops/README.md` 的索引表里加一行
+
+```bash
+bash ops/scripts/new-record.sh 2026-12-12 "short-slug" "一句话标题"
+bash ops/scripts/check-records.sh        # 本地校验；CI 见 .github/workflows/records-check.yml
+```
+
+- 规则与索引：`ops/README.md`
+- 记录里**禁止**写任何密钥、token、证书内容
+- 故障记录要写：发现时间、影响面、时间线（发现 → 定位 → 处置 → 恢复）、根因
+- **没写记录 = 这次改动视为未完成**
+
 ## Important Notes
 
 - Always open `Bark.xcworkspace`, never `Bark.xcproject`

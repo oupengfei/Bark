@@ -1,0 +1,37 @@
+name: Records Check
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate change/handover records
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check record structure
+        run: bash ops/scripts/check-records.sh
+
+      - name: Remind when code changed without a new record
+        if: github.event_name == 'pull_request'
+        run: |
+          set -uo pipefail
+          base="origin/${{ github.base_ref }}"
+          git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+
+          code_changes=$(git diff --name-only "$base...HEAD" -- . \
+            ':(exclude)ops' ':(exclude)*.md' ':(exclude).github/workflows/records-check.yml' | wc -l)
+          new_records=$(git diff --name-only --diff-filter=A "$base...HEAD" -- 'ops/records/*/change.md' | wc -l)
+
+          echo "code_changes=$code_changes new_records=$new_records"
+          if [ "$code_changes" -gt 0 ] && [ "$new_records" -eq 0 ]; then
+            echo "::warning::检测到代码改动但没有新增 ops/records/<日期>-<slug>/change.md，请补变更文档与交接文档（见 ops/README.md）"
+          fi
