@@ -40,6 +40,7 @@
 4. **macOS runner 容量**：arm64 池排队 15 分钟后直接 `cancelled`，job 没有任何 step。
    实测：`macos-15-intel`（Intel 镜像，自带 Xcode 26.3）拿机器最快，故设为默认。
    判断方法：job 的 `runner_name` 为空且 `steps` 为 0 → 不是构建失败，是没抢到机器，重跑即可。
+   连带影响：`tests.yaml` 用的是 `runs-on: macos-latest`（arm64），每次 push 基本都会这样被取消，**看起来像测试挂了，其实一个测试都没跑**（注解：*capacity constraints … macOS arm64*）。想要绿色勾就把 `tests.yaml` 也换成 `macos-15-intel` 或 `ubuntu`（单测需要模拟器，暂不可行）。
 5. **`concurrency` 会互相阻塞**：曾加 `concurrency: build-ipa-${{ github.ref }}`，前一个 run 取消失败（502）导致新 run 长期 `pending`。
    结论：已移除；重试时一次只 dispatch 一条，先确认上一条已结束。
 6. **`GITHUB_TOKEN` 权限**：发布 Release 需要 job 级 `permissions: contents: write`，缺了会 403。
@@ -50,6 +51,7 @@
 - [ ] 可选：dSYM zip 约 55MB，考虑拆分为按需上传
 - [ ] 可选：把 `runner`/`xcode` 的组合固化成一个矩阵，容量不足时自动切换
 - [ ] 观察：arm64 runner 容量恢复后，可以去掉 `macos-15-intel` 的默认值（Intel 镜像迟早会退役）
+- [ ] 可选：把 `tests.yaml` 的 runner 换成 `macos-15-intel`，消掉每次 push 的红色 ✗（当前失败原因是没抢到机器，不是测试失败）
 
 ## 接手先看什么
 
